@@ -1,0 +1,12 @@
+﻿syntax = "proto3";
+
+package matchingevent;
+
+option go_package = "dift_backend_go/matching-service/proto/matchingeventpb;matchingeventpb";
+
+message PassengerCancelRequest {
+  string order_id = 1;
+  string user_id = 2;
+  int64 timestamp = 3;
+  string reason = 4;
+}

@@ -1,0 +1,16 @@
+Overview ของ MatchingService
+
+ 1.MatchingService ทำหน้าที่หลัก ๆ คือ:
+
+ 2.รับ TravelRequest (จาก Kafka)
+
+ 3. หา Driver ที่เหมาะสมที่สุด (Geo service + DriverSelector)
+
+ 4.คำนวณ Route จาก Driver → Passenger (Directions gRPC)
+
+ 5.สร้าง / อัปเดต Ride ใน RideManager
+
+ 6.ส่ง MatchResult กลับไป Kafka และ cache
+
+
+ 

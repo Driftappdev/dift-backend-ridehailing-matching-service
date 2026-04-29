@@ -1,0 +1,66 @@
+version: "3.9"
+
+services:
+  # -------------------------
+  # Redis
+  # -------------------------
+  redis:
+    image: redis:7-alpine
+    container_name: redis
+    ports:
+      - "6379:6379"
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+
+  # -------------------------
+  # EventBus (EventBus)
+  # -------------------------
+  event_bus:
+    image: docker.event_bus.com/event_busdata/event_bus:v23.3.10
+    container_name: event_bus
+    command: ["event_bus", "start", "--overprovisioned", "--smp", "1", "--memory", "1G", "--reserve-memory", "0M", "--node-id", "0", "--check=false"]
+    ports:
+      - "9092:9092"
+      - "9644:9644"
+
+  # -------------------------
+  # Geo Service
+  # -------------------------
+  geo-service:
+    image: geo-service:latest
+    container_name: geo-service
+    ports:
+      - "50057:50057"
+    depends_on:
+      - redis
+    environment:
+      - CONFIG_PATH=/app/config/appconfig.yaml
+
+  # -------------------------
+  # Directions Service
+  # -------------------------
+  directions-service:
+    image: directions-service:latest
+    container_name: directions-service
+    ports:
+      - "50058:50058"   # ปรับให้ตรงกับ matching-service config
+    depends_on:
+      - redis
+    environment:
+      - CONFIG_PATH=/app/config/appconfig.yaml
+
+  # -------------------------
+  # Matching Service
+  # -------------------------
+  matching-service:
+    build:
+      context: ./matching-service
+    container_name: matching-service
+    ports:
+      - "50053:50053"   # gRPC port
+    depends_on:
+      - redis
+      - event_bus
+      - geo-service
+      - directions-service
+    environment:
+      - CONFIG_PATH=/app/config/appconfig.yaml  # YAML config สำหรับ matching-service

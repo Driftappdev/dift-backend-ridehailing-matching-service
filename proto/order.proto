@@ -1,0 +1,61 @@
+syntax = "proto3";
+
+package order;
+
+option go_package = "dift_backend_go/matching-service/proto/pb/order;pb_order";
+
+// ----------------------------------------------------
+//  ตำแหน่งพิกัด (ใช้ร่วมกับ driver และ pickup/dropoff)
+// ----------------------------------------------------
+message Location {
+    double lat = 1; // default 0.0
+    double lng = 2; // default 0.0
+}
+
+// ----------------------------------------------------
+// 📦 OrderMatchingRequest (รับจาก Order Service)
+// ----------------------------------------------------
+// มีไฟล์นี้ใน Order Service แล้ว แต่ Matching จะต้องก็อป proto มา
+// ให้เหมือนกัน 100% เพื่อ decode จาก Kafka
+// ----------------------------------------------------
+message OrderMatchingRequest {
+  string order_id = 1;
+  string user_id = 2;
+  string car_type = 3;
+  string pickup_location = 4;
+  string dropoff_location = 5;
+  double final_total = 6;
+  string coupon_code = 7;
+  double distance = 8;
+  double duration = 9;
+  string pickup_polyline = 10;
+  string dropoff_polyline = 11;
+  int64 timestamp = 12;
+
+  // เพิ่มฟิลด์สำหรับ NotificationEvent
+  string pickup_address = 13;    // ชื่อหรือ address ของจุดรับ
+  string dropoff_address = 14;   // ชื่อหรือ address ของจุดส่ง
+  string route_polyline = 15;    // จะ concat pickup_polyline + dropoff_polyline
+}
+
+// ----------------------------------------------------
+//  MatchResult (Matching → Notification/Order)
+// ----------------------------------------------------
+message MatchResult {
+    string order_id = 1;                  // อ้างอิงกลับไปยัง Order
+    string status = 2;                    // success / no_driver / timeout
+
+    string driver_id = 3;                 // ID คนขับ (ถ้าหาเจอ)
+    string driver_name = 4;               // ชื่อคนขับ
+    string car_plate = 5;                 // ทะเบียนรถ
+    string driver_avatar_url = 6;
+
+    Location driver_location = 7;         // จุดที่ driver อยู่จริง
+
+    double distance_to_pickup_km = 8;     // ระยะคนขับ → จุดรับ
+    int32 duration_to_pickup_sec = 9;     // เวลาเดินทางไปจุดรับ
+
+    double final_price = 10;              // ราคา (final total)
+    string car_type = 11;                 // sedan/suv/motorcycle
+    int64 timestamp = 12;                 // unix timestamp
+}

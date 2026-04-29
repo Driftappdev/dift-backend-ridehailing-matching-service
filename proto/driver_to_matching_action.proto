@@ -1,0 +1,20 @@
+﻿syntax = "proto3";
+
+package matchingevent;
+
+option go_package = "dift_backend_go/matching-service/proto/matchingeventpb;matchingeventpb";
+
+enum DriverDecisionAction {
+  DRIVER_DECISION_ACTION_UNSPECIFIED = 0;
+  DRIVER_DECISION_ACTION_ACCEPT = 1;
+  DRIVER_DECISION_ACTION_REJECT = 2;
+  DRIVER_DECISION_ACTION_CANCEL = 3;
+}
+
+message DriverDecisionEvent {
+  string route_id = 1;
+  string driver_id = 2;
+  DriverDecisionAction action = 3;
+  int64 timestamp = 4;
+  string reason = 5;
+}

@@ -1,0 +1,50 @@
+syntax = "proto3";
+
+package notification;
+
+option go_package = "dift_backend_go/matching-service/proto/pb/notification;pb_notification";
+
+// -----------------------------
+// Common types
+// -----------------------------
+message Location {
+  double lat = 1;
+  double lng = 2;
+  string address = 3; // optional
+}
+
+message DriverInfo {
+  string driver_id = 1;
+  string name = 2;
+  string avatar_url = 3;
+  string car_type = 4;
+  string car_plate = 5;
+}
+
+// -----------------------------
+// Notification Event (Matching Service → Notification Service)
+// -----------------------------
+message NotificationEvent {
+  string route_id = 1;                     // order_id จาก Matching Service
+  string user_id = 2;                      // ผู้โดยสาร จาก OrderMatchingRequest
+  string status = 3;                       // success / no_driver / driver_cancelled
+  DriverInfo driver = 4;                   // ข้อมูลคนขับ
+
+  Location pickup_location = 5;            // origin จาก OrderMatchingRequest
+  Location dropoff_location = 6;           // destination จาก OrderMatchingRequest
+
+  double price = 7;                         // final_total จาก OrderMatchingRequest
+  double distance_driver_to_pickup = 8;    // distance_to_pickup_km จาก MatchingService
+  double distance_pickup_to_dropoff = 9;   // distance จาก OrderMatchingRequest หรือ Directions API
+  int32 duration_total_sec = 10;           // duration จาก OrderMatchingRequest หรือรวมเวลาการเดินทาง
+  string route_polyline = 11;              // pickup_polyline + dropoff_polyline
+  int64 timestamp = 12;                    // เวลาปัจจุบัน
+}
+
+// -----------------------------
+// Ack response
+// -----------------------------
+message NotificationAck {
+  string route_id = 1;
+  string status = 2; // e.g., "received"
+}

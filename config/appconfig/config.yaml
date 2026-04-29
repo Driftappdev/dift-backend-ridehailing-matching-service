@@ -1,0 +1,39 @@
+# ================================
+# Matching Service Config
+# ================================
+server:
+  grpc_port: "50053"
+  log_level: "info"
+
+redis:
+  host: "redis"
+  port: 6379
+  db: 0
+  geo_key: "geo:drivers:realtime:matching"
+  cache_ttl_sec: 600
+
+nats_event:
+  url: "nats://nats:4222"
+  queue_group: "matching-service-group"
+  matching_request_subject: "matching-requests"
+  legacy_matching_subject: "matching-events"
+  order_update_subject: "match-results"
+  driver_assignment_subject: "notification.driver.assignment"
+  passenger_cancel_subject: "matching-cancel-requests"
+
+# legacy key (kept for backward compatibility)
+event_bus:
+  brokers: ["nats://nats:4222"]
+  matching_request_topic: "matching-requests"
+  legacy_matching_topic: "matching-events"
+  order_update_topic: "match-results"
+  driver_assignment_topic: "notification.driver.assignment"
+  passenger_cancel_topic: "matching-cancel-requests"
+  group_id: "matching-service-group"
+
+logging:
+  log_level: "info"
+
+retry:
+  max_attempts: 3
+  interval_ms: 200

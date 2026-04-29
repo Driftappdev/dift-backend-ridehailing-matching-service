@@ -1,0 +1,22 @@
+﻿syntax = "proto3";
+
+package matchingevent;
+
+option go_package = "dift_backend_go/matching-service/proto/matchingeventpb;matchingeventpb";
+
+message Location {
+  double lat = 1;
+  double lng = 2;
+  string address = 3;
+}
+
+message DriverAssignmentEvent {
+  string route_id = 1;
+  string driver_id = 2;
+  string status = 3; // assigned | cancelled
+  string user_id = 4;
+  Location pickup_location = 5;
+  Location dropoff_location = 6;
+  double price = 7;
+  int64 timestamp = 8;
+}

@@ -1,0 +1,54 @@
+﻿# Go build outputs
+/bin/
+/obj/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Go modules
+/go.mod
+/go.sum
+
+# Vendor
+/vendor/
+
+# IDEs and editors
+.idea/
+.vscode/
+*.swp
+*.swo
+*.sublime-project
+*.sublime-workspace
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Generated protobuf
+proto/proto/*.pb.go
+proto/proto/*.pb.gw.go
+proto/proto/*.grpc.pb.go
+
+# Environment files
+.env
+.env.*   # à¹€à¸Šà¹ˆà¸™ .env.dev, .env.prod
+
+# Kubernetes / deployment overrides
+config/*.secret.yaml
+secret.yaml
+
+# Cache or temporary files
+*.tmp
+*.bak
+
+# Coverage / testing
+coverage.out
+.gocache/
+node_modules/
+dist/
+build/
